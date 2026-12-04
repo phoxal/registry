@@ -1,11 +1,23 @@
 # Historical Phoxal registry
 
-This repository retains the previously published sparse index, package archives, and publication provenance.
-It is retired from active Phoxal distribution and accepts no new package submissions.
-Existing archives and checksums remain available; their history is not reset or deleted.
+This repository preserves the sparse Cargo index, package archives, checksums, and publication provenance for earlier Phoxal releases.
+The private Robot V1 reference application still uses these artifacts.
+The index and its downloads remain available for reproducing pinned builds.
+The registry is closed to new submissions.
 
-New Rust library and application releases use crates.io and standard release-plz workflows in their owning repositories.
-Participant sources in robot projects use local paths or pinned Git revisions, including passive model assets that need no artificial Cargo package.
-The former `cargo phoxal publish`, registry admission, and automatic submission merge workflow are removed.
+## Reproduce an existing build
 
-See the [framework](https://github.com/phoxal/framework), [developer tool](https://github.com/phoxal/cargo), and [simulator](https://github.com/phoxal/simulator) for current installation and release instructions.
+Use the dependency versions and lockfile committed by the consuming project.
+Add the historical index to your Cargo configuration if the project does not already declare it.
+
+~~~toml
+[registries.phoxal]
+index = "sparse+https://phoxal.github.io/registry/"
+~~~
+
+The [registry configuration](config.json) defines the download URL.
+Package archives live in [crates/](crates/) and publication records in [provenance/](provenance/).
+Keep existing paths and checksums intact so pinned consumers remain reproducible.
+
+For current engineering workflows, see [Phoxal Studio](https://github.com/phoxal/studio).
+For current Rust authoring contracts, see the [Phoxal SDK](https://github.com/phoxal/phoxal).
